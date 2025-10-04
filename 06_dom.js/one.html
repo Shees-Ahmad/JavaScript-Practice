@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM learnning</title>
+</head>
+<body style="background-color: #121212; color: azure;">
+    
+</body>
+<script>
+    const colors = ["crimson", "teal", "orange", "purple", "dodgerblue"]
+    const texts = ["Welcome Shees", "Learning DOM", "JavaScript Rocks!", "Dynamic Div", "Last Message"]
+    for (let i = 0; i < texts.length; i++) {
+    const div = document.createElement('div')
+    console.log(div);
+    div.className = "main";
+    div.id = i;
+    div.setAttribute("title", "divElement")
+    div.style.backgroundColor = colors[i];
+    div.style.width = "350px"
+    div.style.textAlign = "center"
+    div.style.color = "#fff";
+    div.style.padding = "15px";
+    div.style.borderRadius = "10px";
+    div.style.justifyContent = "center";
+    div.style.alignItems = "center";
+    div.style.margin = "5px"
+    div.style.cursor = "pointer"
+    div.innerText = texts[i];
+
+    div.addEventListener("click", function(){
+        alert(div.innerText)
+    })
+
+    document.body.appendChild(div);
+    }
+    
+</script>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlimited Colors</title>
+</head>
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, Helvetica, sans-serif;
+        /* background: #212121; */
+        color: aliceblue;
+    }
+    .box {
+        justify-content: center;
+        align-items: center;
+        border: 2px solid rgb(0, 0, 0);
+        border-radius: 10px;
+        padding: 20px;
+        margin: 50px auto;
+        width: 50%;
+        /* background: #333; */
+    }
+    h1 {
+        margin-top: 10px;
+        color: rgb(0, 0, 0);
+        font-size: 20px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: #6f97d7;
+        color: white;
+    }
+</style>
+<body>
+    <div class="box">
+    <h1>Start should change the background color every second</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    </div>
+</body>
+<script>
+    
+    const start = document.querySelector('#start')
+    const stop = document.querySelector('#stop')
+    
+    const randomColor = function() {
+        let hex = "0123456789ABCDEF";
+        let color = "#";
+        for (let i = 0; i < 6; i++) {
+            color += hex[Math.floor(Math.random() * 16)];
+        }
+        return color;
+    };
+    
+    console.log(randomColor());
+    let intervalId;
+    const startChangColor = function(){
+        intervalId = setInterval(changeBgColor, 1000)
+
+        function changeBgColor() {
+            document.body.style.backgroundColor = randomColor();
+        }
+    };
+
+    const stopChangColor = function(){
+        clearInterval(intervalId)
+        intervalId = null;
+    };
+
+    start.addEventListener('click', startChangColor);
+    stop.addEventListener('click', stopChangColor);
+
+// start.addEventListener('click', function() {
+    //     const chMe = setInterval(function(){
+    //         document.body.style.backgroundColor = randomColor();
+    //     }, 1000)
+    //     stop.addEventListener('click', function(){
+    //         clearInterval(chMe)
+    //     })
+        
+    // })
+    // function getRandomColor() {
+    //     const letters = '0123456789ABCDEF';
+    //     let color = '#';
+    //     for (let i = 0; i < 6; i++) {
+    //         color += letters[Math.floor(Math.random() * 16)];
+    //     }
+    
+    //     return color;
+    // }
+
+    // start.addEventListener('click', function(){
+    //     const changeColor = function(){
+    //         document.body.style.backgroundColor = getRandomColor()
+    //     }
+    //     const intervalId = setInterval(changeColor, 1000)
+    //     stop.addEventListener('click', function(){
+    //         clearInterval(intervalId)
+    //     })
+    // })
+</script>
+</html>

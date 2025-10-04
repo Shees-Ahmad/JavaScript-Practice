@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Two</title>
+</head>
+<body>
+    <ul class="language">
+        <li>JavaScript</li>
+    </ul>
+</body>
+<script>
+    // function langGenra(languages) {
+    //     const li = document.createElement('li');
+    //     li.innerHTML = `${languages}`
+    //     document.querySelector('.language').appendChild(li)
+    // }
+    // langGenra("Python");
+    // langGenra("C++")
+    document.body.style.backgroundColor = "#212121"
+
+    function langOptimize(langName) {
+        const li = document.createElement('li');
+        li.appendChild(document.createTextNode(langName))
+        document.querySelector('.language').appendChild(li);
+        const ul = document.querySelector('.language')
+        ul.style.color = "#fff";
+    }
+    langOptimize("Java")
+    langOptimize("Python")
+    langOptimize("C++")
+
+    // Edit
+    const secondLi = document.querySelector('li:nth-child(2)');
+    // secondLi.innerHTML = "Mojo"
+    const newLi = document.createElement('li');
+    newLi.textContent = "Mojo";
+    secondLi.replaceWith(newLi);
+
+    // edit
+    const firstLi = document.querySelector('li:first-Child')
+    // console.log(firstLi)
+    // const newLif = document.createElement('li')
+    // newLif.textContent = "TypeScript";
+    // firstLi.replaceWith(newLif);
+    firstLi.outerHTML = "<li>Type Script</li>";
+
+    // Remove
+
+    const lastLi = document.querySelector('li:last-Child')
+    console.log(lastLi);
+    lastLi.remove()
+</script>
+</html>

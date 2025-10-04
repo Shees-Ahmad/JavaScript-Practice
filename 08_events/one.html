@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Events</title>
+    <style>
+        .images {
+            list-style-type: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        img {
+            border: 2px solid aliceblue;
+            border-radius: 10px;
+        }
+        h1 {
+            text-align: center;
+        }
+        a {
+            text-decoration: none;
+            font-size: 24px;
+            display: block;
+            text-align: center;
+        }
+        /* out put ko console ki tarha show karwao  */
+        .output {
+            display: flex;
+            justify-content: center;
+            justify-content: space-around;
+            border: 2px solid aliceblue;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 20px;
+            min-height: 50px;
+            /* width: 90%; */
+            height: 220px;
+        }
+        .Bubbling, .Capturing {
+            /* display: flex; */
+            border: 2px solid aliceblue;
+            background: #212121;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px;
+            width: 45%;
+        }
+        .ul, .img {
+            font-size: 20px;
+            margin: 10px;
+        }
+        .bu, .ca {
+            text-align: center;
+            /* text-decoration: underline; */
+            font-size: 18px;
+            color: #6f97d7;
+        }
+    </style>
+</head>
+<body style="background-color: #414141; color: aliceblue;">
+    <h1>Amazing Images</h1>
+    <div>
+        <ul class="images" id="images">
+            <li><img src="https://cdn.pixabay.com/photo/2025/08/17/10/46/bird-9779577_640.png" id="bird" width="150px" alt="bird"></li>
+            <li><img src="https://cdn.pixabay.com/photo/2025/08/30/07/15/cat-9805377_640.jpg" id="cat" width="150px" alt="cat"></li>
+            <li><img src="https://cdn.pixabay.com/photo/2025/08/29/13/52/elephant-9804024_640.jpg" id="elephant" width="150px" alt="elephant"></li>
+            <li><img src="https://cdn.pixabay.com/photo/2025/06/20/10/47/dog-9670619_640.jpg" id="dog" width="150px" alt="dog"></li>
+            <li><img src="https://th.bing.com/th?id=OIF.dPmecfb8WnnWKJngY8%2fzAQ&w=131&h=180&c=7&r=0&o=5&pid=1.7" id="monkey" width="150px" height="225px" alt="Monkey"></li>
+            <li>Hey</li>
+        </ul>
+        <a style="color: aliceblue;" href="https://www.google.com/" id="google">Google</a>
+    </div>
+    <div class="output">
+    <div class="Bubbling">
+        <h1 class="bu">Event Bubbling</h1>
+        <p class="ul-B"></p>
+        <p class="img-B"></p>
+    </div>
+    <div class="Capturing">
+        <h1 class="ca">Event Capturing</h1>
+        <p class="ul-c"></p>
+        <p class="img-c"></p>
+    </div>
+    </div>
+</body>
+
+    <script>
+        const ulC = document.querySelector('.ul-c');
+        const imgC = document.querySelector('.img-c');
+        const ulB = document.querySelector('.ul-B');
+        const imgB = document.querySelector('.img-B');
+
+
+        const bird = document.getElementById('bird');
+        const cat = document.getElementById('cat');
+        const elephant = document.getElementById('elephant');
+        const dog = document.getElementById('dog');
+        const monkey = document.getElementById('monkey');
+        const images = document.getElementById('images')
+        // bird.addEventListener('click', function(e){
+        //     bird.remove();
+        // })
+        // imgaes ko remove karta hai jis per click karo gy remove ho jaye gi
+        images.addEventListener('click', function(e){
+            // console.log(e.target)
+            console.log(e.target.tagName)
+            
+            if (e.target.tagName === 'IMG') {
+                const imgs = e.target.parentNode
+                imgs.remove()
+            }
+        })
+
+
+        //ya method best nahi hai kyuki ya humy sirf ek hi event de sakta hai
+        // document.getElementById('cat').onclick = function(){
+        //     alert("hey I'm a cat");
+        // }
+
+        // ya method best hai kyuki hum multiple event de sakte hai like click, mouseover, mouseout etc.
+        // document.getElementById('bird').addEventListener('click', function(){
+        //     alert("hey I'm a bird");
+        // });
+
+        // attchEvent() ya method old hai aur sirf IE me hi chalta hai
+        // jQuery me on method use hota hai jo ki addEventListener jaisa hi hai
+
+        // type, timeStamp, target, defaulPrevented, toElement, scrElement, clientX, clientY, offsetX, offsetY, pageX, pageY
+        // currentTarget, relatedTarget, screenX, screenY, altKey, ctrlKey, shiftKey, metaKey, button, buttons, keyCode, charCode
+
+        // Event propogation
+        // 1. Event Bubbling
+        // document.getElementById('images').addEventListener('click', function(e) {
+        //     console.log("clicked inside the ul")
+        //     ulB.innerText = "> Clicked inside the ul"
+        // }, false)
+
+        // document.getElementById('bird').addEventListener('click', function(e){
+        //     console.log("Bird Clicked")
+        //     imgB.innerText = "> Bird Clicked";
+        //     // e.stopPropagation(); // stop bubbling of event
+        //     // e.preventDefault(); // stop default action
+        // }, false)
+        // 2. Event Capturing
+        // document.getElementById('images').addEventListener('click', function(e){
+        //     console.log("clicked inside the ul");
+        //     ulC.innerText = "> Clicked inside the ul"
+        // }, true)
+        // document.getElementById('cat').addEventListener('click', function(e){
+        //     console.log("Cat Clicked")
+        //     imgC.innerText = "> Cat Clicked";
+        // }, true)
+
+
+
+
+    </script>
+</html>
